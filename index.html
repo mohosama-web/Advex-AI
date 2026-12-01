@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sellora AI - صمم إعلانك بالذكاء الاصطناعي</title>
+<title>Advex AI - صمم إعلانك بالذكاء الاصطناعي</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 window.API_BASE = 'https://sellora-ai-api.mohosamazx3.workers.dev';
-window.SITE_URL = 'https://sellora-ai-8i7.pages.dev';
+window.SITE_URL = 'https://advex-ai.pages.dev';
+window.ADSWED_OFFER_URL = 'https://your-adswedmedia-offerwall-link';
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,7 +40,11 @@ section{padding:16px}h2{font-size:18px;text-align:center;margin-bottom:6px}.sub{
 #result{background:#1a1f3a;border-radius:14px;padding:12px;margin-top:12px}
 .copyBtn{flex:1;background:#7c3aed;color:#fff;border:none;padding:10px;border-radius:10px;font-weight:700}
 footer{text-align:center;font-size:11.5px;color:#64748b;padding:14px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalBox{background:#1e223f;border-radius:16px;padding:18px;width:100%;max-width:360px;text-align:center}.modalBox button{width:100%;padding:10px;border:none;border-radius:10px;background:#333;color:#fff;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalBox{background:#1e223f;border-radius:16px;padding:18px;width:100%;max-width:360px;text-align:center;position:relative}.modalBox button{width:100%;padding:10px;border:none;border-radius:10px;background:#333;color:#fff;margin-top:10px}
+.modalCloseX{position:absolute!important;top:8px!important;left:8px!important;width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;background:#333!important;color:#fff!important;border:none!important;border-radius:50%!important;font-size:16px!important;cursor:pointer!important;z-index:999!important;box-shadow:none!important;margin:0!important}
+.drawerCloseX{position:absolute!important;top:8px!important;left:8px!important;width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;background:#333!important;color:#fff!important;border:none!important;border-radius:50%!important;font-size:16px!important;cursor:pointer!important;z-index:999!important;box-shadow:none!important;margin:0!important}
+.field-error-msg{color:#ef4444!important;font-size:12.5px!important;font-weight:700!important;margin:4px 0 8px!important;text-align:right!important}
+#adForm input.field-error,#adForm select.field-error,#adForm textarea.field-error{border:2px solid #ef4444!important;background:rgba(239,68,68,.1)!important}
 .stickyBar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#a855f7;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.stickyBar b{font-size:13px}.stickyBar button{background:#fff;color:#7c3aed;border:none;padding:8px 14px;border-radius:20px;font-weight:800;font-size:13px;white-space:nowrap}
 .before{border-radius:12px;padding:12px;margin-bottom:8px;font-size:13px}.before.bad{background:#fecaca;color:#7f1d1d}.before.good{background:#bbf7d0;color:#14532d}
 .fear{background:linear-gradient(180deg,#ef4444,#f97316);border-radius:16px;padding:16px;text-align:center;margin:16px}.fear button{width:100%;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800;font-size:14px;margin:10px 0}
@@ -49,7 +54,7 @@ section img{min-height:180px;aspect-ratio:16/9;object-fit:cover}
 .testi img{min-height:52px !important;height:52px !important;aspect-ratio:1/1}
 .logoCircle{width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}.logoCircle img{width:28px !important;height:28px !important;min-height:0 !important;background:#fff !important;object-fit:contain;border-radius:50%;margin:0;padding:0}
 #drawer{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6)}#drawer.show{display:block}
-#drawerBox{width:78%;max-width:300px;height:100%;background:#1a1f3a;padding:16px;overflow:auto}
+#drawerBox{width:78%;max-width:300px;height:100%;background:#1a1f3a;padding:16px;overflow:auto;position:absolute;left:0;top:0;direction:rtl}
 #drawerBox button{width:100%;text-align:right;background:#0f1226;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;margin-bottom:8px;font-size:14px;cursor:pointer}
 .view{display:none}.view.active{display:block}
 .input{width:100%;background:#0f1226;border:1px solid #333;color:#fff;padding:11px;border-radius:10px;margin:8px 0;font-size:14px}
@@ -68,9 +73,9 @@ section img{min-height:180px;aspect-ratio:16/9;object-fit:cover}
 .detailBtnsRow.rowBottom{justify-content:center}
 .smallGreenBtn{flex:1;background:#22c55e!important;color:#fff!important;border:none!important;border-radius:10px!important;padding:9px 6px!important;font-size:12.5px!important;font-weight:700!important;display:flex!important;align-items:center;justify-content:center;gap:5px;box-shadow:none!important;margin:0!important;white-space:nowrap}
 .smallGreenBtn svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-button, .bigBtn, .createBtn, .heroBtn{padding:7px 14px!important;font-size:13px!important;border-radius:20px!important;box-shadow:0 0 12px rgba(168,85,247,.6)!important;transition:.2s}
-button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!important}
-.btn-delete{background:linear-gradient(45deg,#ff3b3b,#ff6b6b)!important;color:#fff!important;width:38px!important;height:38px!important;padding:0!important;font-size:18px!important;border-radius:50%!important;box-shadow:0 0 12px rgba(255,59,59,.7)!important}
+button, .bigBtn, .createBtn, .heroBtn{padding:7px 14px!important;font-size:13px!important;border-radius:20px!important;box-shadow:none!important;transition:.2s}
+button:active{transform:scale(.95);box-shadow:none!important}
+.btn-delete{background:linear-gradient(45deg,#ff3b3b,#ff6b6b)!important;color:#fff!important;width:38px!important;height:38px!important;padding:0!important;font-size:18px!important;border-radius:50%!important;box-shadow:none!important}
 .adItem.selected{border:2px solid #22c55e!important;background:rgba(34,197,94,.15)!important;box-shadow:0 0 12px rgba(34,197,94,.4)}
 #bulkBar{display:none;position:sticky;top:60px;z-index:90;background:#ef4444;padding:10px 14px;border-radius:12px;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 #bulkBar button{background:#fff!important;color:#ef4444!important;box-shadow:none!important}
@@ -85,27 +90,36 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
 #result.generating .result-actions{display:none!important}
 .goldImageBtn{width:100%!important;background:linear-gradient(45deg,#FFD700,#FFA500)!important;color:#111!important;border:none!important;padding:13px!important;border-radius:12px!important;font-weight:800!important;font-size:15px!important;cursor:pointer!important;box-shadow:0 0 14px rgba(255,215,0,.55)!important;margin-top:10px!important}
 .goldImageBtn:active{transform:scale(.97)}
+.goldImageBtn.superGlow{padding:16px!important;font-size:16px!important;box-shadow:0 0 22px rgba(255,215,0,.9),0 0 45px rgba(255,165,0,.7),0 0 70px rgba(255,215,0,.45)!important;animation:goldPulse 1.6s infinite;border:2px solid #fff3b0!important}
+@keyframes goldPulse{0%{box-shadow:0 0 18px rgba(255,215,0,.8),0 0 35px rgba(255,165,0,.5)}50%{box-shadow:0 0 32px rgba(255,215,0,1),0 0 65px rgba(255,165,0,.85),0 0 90px rgba(255,215,0,.5)}100%{box-shadow:0 0 18px rgba(255,215,0,.8),0 0 35px rgba(255,165,0,.5)}}
 #imageCreditsBar{display:none;text-align:center;background:#1e1b4b;border:1px solid #a78bfa;border-radius:12px;padding:8px 12px;margin:10px 16px;font-size:13px;color:#ddd6fe}
 .adBigBox{background:#0f1226;border:1px solid #333;border-radius:12px;padding:14px;margin-top:12px;min-height:260px;text-align:right}
 .adBigBox p{white-space:pre-wrap;font-size:14.5px;line-height:1.8;color:#fff;min-height:180px}
+.myAdsTabsBottom{display:flex;align-items:center;border-top:1px solid #333;margin-top:16px}
+.myAdsTab{flex:1;background:transparent!important;box-shadow:none!important;border:none!important;border-radius:0!important;padding:13px 0!important;font-size:14px!important;color:#94a3b8!important;font-weight:700!important;cursor:pointer}
+.myAdsTab.active{color:#fff!important;font-weight:800!important}
+.myAdsTabDivider{width:1px;align-self:stretch;background:#333}
+.myImagesGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.myImagesGrid img{width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:12px;min-height:0!important}
+.myImagesGrid p{text-align:center;font-size:12.5px;font-weight:700;margin-top:6px;color:#fff;line-height:1.4}
 </style>
 </head>
 <body>
 <header>
-<div style="display:flex;align-items:center;gap:7px"><div class="logoCircle"><img src="/images/logo.png" alt="Sellora AI"></div><b>Sellora <span>AI</span></b></div>
-<div style="display:flex;align-items:center;gap:8px"><img id="headerAvatar" class="avatar" style="display:none"><button id="menuBtnTop" onclick="toggleMenu()">☰</button><button id="loginBtnTop" onclick="openLoginModal()">تسجيل الدخول</button></div>
+<div style="display:flex;align-items:center;gap:7px;cursor:pointer" onclick="goHome()"><div class="logoCircle"><img src="/images/logo.png" alt="Advex AI"></div><b>Advex <span>AI</span></b></div>
+<div style="display:flex;align-items:center;gap:8px"><img id="headerAvatar" class="avatar" style="display:none;cursor:pointer" onclick="goToAccount()"><button id="menuBtnTop" onclick="toggleMenu()">☰</button><button id="loginBtnTop" onclick="openLoginModal()">تسجيل الدخول</button></div>
 </header>
-<div id="imageCreditsBar">🖼️ رصيد الصور: <b id="imageCreditsCount">0</b> صورة</div>
+<div id="imageCreditsBar">🖼️ رصيد الصور: <b id="imageCreditsCount">1</b> صورة</div>
 <div id="drawer" onclick="if(event.target.id=='drawer') toggleMenu()"><div id="drawerBox">
-<div style="text-align:center"><img id="drawerAvatar" class="avatarBig" style="width:60px;height:60px"><b id="drawerName"></b><p id="drawerEmail" style="font-size:12px;color:#94a3b8"></p><button id="editProfileBtn" onclick="goToAccount()" style="display:none;background:#7c3aed">👤 حسابي</button></div>
+<button class="drawerCloseX" onclick="toggleMenu()">X</button>
+<div style="text-align:center"><img id="drawerAvatar" class="avatarBig" style="width:60px;height:60px;cursor:pointer" onclick="toggleMenuOff();goToAccount()"><b id="drawerName"></b><p id="drawerEmail" style="font-size:12px;color:#94a3b8"></p></div>
 <button onclick="goHome()">🏠 الرئيسية</button>
-<button onclick="goToAccount()">👤 حسابي</button>
 <button onclick="goMyAds()">📋 إعلاناتي السابقة</button>
-<button onclick="window.open('https://wa.me/249969718544?text=مرحبا - أرغب في الاستفسار عن Sellora AI','_blank')">💬 تواصل معنا</button>
-<button onclick="window.open('https://wa.me/249969718544?text=مرحبا - أحتاج إلى الدعم في Sellora AI','_blank')">🛠️ الدعم</button>
+<button onclick="goToAccount()">👤 حسابي</button>
+<button onclick="window.open('https://wa.me/249969718544?text=مرحبا - أرغب في الاستفسار عن Advex AI','_blank')">💬 تواصل معنا</button>
+<button onclick="window.open('https://wa.me/249969718544?text=مرحبا - أحتاج إلى الدعم في Advex AI','_blank')">🛠️ الدعم</button>
 <button id="sideLoginBtn" onclick="toggleMenuOff();openLoginModal()" style="background:#22c55e">🔑 تسجيل الدخول</button>
-<button id="sideLogoutBtn" onclick="logout()" style="display:none">🚪 تسجيل الخروج</button>
-<button onclick="toggleMenu()" style="background:#333">✕ إغلاق القائمة</button>
+<button id="sideLogoutBtn" onclick="logout()" style="background:#fef2f2!important;color:#ef4444!important;border:1px solid #ef4444!important"><span style="color:#ef4444;font-weight:800">←</span> تسجيل الخروج</button>
 </div></div>
 <div id="view-landing" class="view active">
 <div class="hero"><span class="badge">✨ صانع الإعلانات الذكية</span><h1>صمّم إعلانك بالذكاء الاصطناعي<br><span>خلال 30 ثانية</span></h1><p>مساعدك الذكي لإنشاء الإعلانات - أنشئ إعلاناً احترافياً يبيع منتجك من هاتفك خلال 30 ثانية فقط - اكتب فكرتك، وسيتولى الذكاء الاصطناعي كتابة الإعلان وإنشاء الصورة باللهجة التي تختارها.</p>
@@ -119,15 +133,15 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
 <div class="card"><div class="ico">⚡</div><b>خلال 30 ثانية</b><p>اكتب فكرتك، اختر الإعدادات، واحصل على إعلان كامل دون انتظار مصمم أو كاتب محتوى.</p></div></section>
 <section><span class="pill">🔥 قصة حقيقية</span><h2>أميرة - تضاعفت مبيعاتها 3 مرات - وأنت ما زلت تشاهد؟</h2>
 <img src="/images/amira.jpg" style="width:100%;border-radius:14px" alt="أميرة" loading="eager">
-<div class="card" style="margin-top:10px"><p>كانت أميرة تبيع 10 طلبات يومياً. بعد Sellora AI أصبحت تبيع 90 طلباً. كل يوم تنتظر فيه، منافسك يبيع 3 إعلانات ويستحوذ على عملائك. ⚠️ كل يوم بدون Sellora AI = 10 عملاء يذهبون لمنافسك.</p><p style="color:#fde68a;font-weight:700">انضم إلى 5,214 تاجراً - قبل أن يسبقك منافسك</p></div></section>
+<div class="card" style="margin-top:10px"><p>كانت أميرة تبيع 10 طلبات يومياً. بعد Advex AI أصبحت تبيع 90 طلباً. كل يوم تنتظر فيه، منافسك يبيع 3 إعلانات ويستحوذ على عملائك. ⚠️ كل يوم بدون Advex AI = 10 عملاء يذهبون لمنافسك.</p><p style="color:#fde68a;font-weight:700">انضم إلى 5,214 تاجراً - قبل أن يسبقك منافسك</p></div></section>
 <section><span class="pill">📦 من المخزن</span><h2>الطلبات أصبحت متواصلة - من الصباح حتى المساء</h2>
 <img src="/images/store.jpg" style="width:100%;border-radius:14px" alt="مخزن" loading="eager">
-<div class="card" style="margin-top:10px"><p>الآن الطلبات لا تتوقف. من الصباح حتى المساء، والعملاء يطلبون بأنفسهم. هذا ما يفعله إعلان واحد مكتوب بشكل صحيح. يجهز لك Sellora AI إعلاناتك، وأنت فقط تركز على التغليف والتوصيل.</p></div></section>
-<section><span class="pill">⚖️ المقارنة</span><h2>قبل Sellora AI - وبعد Sellora AI</h2>
-<div class="before bad">❌ قبل Sellora AI<br>إعلان بارد - 3 تعليقات - إهدار أموال - مبيعات متقطعة</div>
-<div class="before good">✅ بعد Sellora AI<br>إعلان حماسي - تعليقات كثيرة - عملاء جدد يومياً - مبيعات 3X خلال 30 ثانية - مبيعات 3X</div>
+<div class="card" style="margin-top:10px"><p>الآن الطلبات لا تتوقف. من الصباح حتى المساء، والعملاء يطلبون بأنفسهم. هذا ما يفعله إعلان واحد مكتوب بشكل صحيح. يجهز لك Advex AI إعلاناتك، وأنت فقط تركز على التغليف والتوصيل.</p></div></section>
+<section><span class="pill">⚖️ المقارنة</span><h2>قبل Advex AI - وبعد Advex AI</h2>
+<div class="before bad">❌ قبل Advex AI<br>إعلان بارد - 3 تعليقات - إهدار أموال - مبيعات متقطعة</div>
+<div class="before good">✅ بعد Advex AI<br>إعلان حماسي - تعليقات كثيرة - عملاء جدد يومياً - مبيعات 3X خلال 30 ثانية - مبيعات 3X</div>
 <p style="text-align:center;font-size:13px">أنت الآن: قبل أم بعد؟</p></section>
-<section><span class="pill">كيف يعمل؟</span><h2>كيف يعمل Sellora AI ؟</h2>
+<section><span class="pill">كيف يعمل؟</span><h2>كيف يعمل Advex AI ؟</h2>
 <div class="card"><b>1. اكتب اسم المنتج ووصفه مختصراً</b><p>اكتب ما تبيعه، ومميزاته في سطرين.</p></div>
 <div class="card"><b>2. اختر الدولة واللهجة والمنصة</b><p>السودان، السعودية، مصر، الإمارات - اللهجة التي يتكلم بها عميلك.</p></div>
 <div class="card"><b>3. احصل على إعلان كامل + صورة إعلانية</b><p>انسخ الإعلان، وانشره في فيسبوك، واتساب، تيك توك، انستقرام.</p></div></section>
@@ -136,13 +150,20 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
 <div class="testi"><img src="/images/ahmed.jpg" loading="eager"><div><b>أحمد - متجر إلكترونيات</b><small>⭐⭐⭐⭐⭐</small><p>"أول إعلان حقق 7 عملاء في اليوم نفسه"</p></div></div>
 <div class="testi"><img src="/images/noura.jpg" loading="eager"><div><b>نورة - مستحضرات تجميل</b><small>⭐⭐⭐⭐⭐</small><p>"أصبح العملاء يأتون إلي بأنفسهم - لم أعد أبحث عنهم"</p></div></div>
 <div class="testi"><img src="/images/mohammed.jpg" loading="eager"><div><b>محمد - متجر ملابس</b><small>⭐⭐⭐⭐⭐</small><p>"لولا التسجيل لاستحوذ منافسي على جميع عملائي"</p></div></div>
-<div class="testi" style="border-color:#22c55e;background:#14532d22"><img src="/images/youssef.jpg" loading="eager"><div><b>يوسف - مطور تطبيق</b><small>⭐⭐⭐⭐⭐ قصة حقيقية</small><p>"عملت إعلاناً بـ Sellora AI، بعد أسبوع وصل موقعي إلى <span class="num">12,453 مستخدم نشط يومياً</span>. وندمت أني تأخرت في التسجيل، لو سجلت مبكراً لوصلت أسرع."</p></div></div>
+<div class="testi" style="border-color:#22c55e;background:#14532d22"><img src="/images/youssef.jpg" loading="eager"><div><b>يوسف - مطور تطبيق</b><small>⭐⭐⭐⭐⭐ قصة حقيقية</small><p>"عملت إعلاناً بـ Advex AI، بعد أسبوع وصل موقعي إلى <span class="num">12,453 مستخدم نشط يومياً</span>. وندمت أني تأخرت في التسجيل، لو سجلت مبكراً لوصلت أسرع."</p></div></div>
 </section>
-<section><div class="createAdTrigger"><h2>هل أنت جاهز للبدء؟</h2><p class="sub">اضغط الزر - ستظهر لك القائمة</p><button onclick="showForm()" style="width:100%;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800">➕ إنشاء إعلان جديد</button></div></section>
-<div class="fear"><h2>⚠️ إن لم تسجّل الآن - ستندم غداً</h2><p style="font-size:13px;margin-top:6px">منافسك الآن ينشر إعلانه عبر Sellora AI ويستحوذ على عملائك - وأنت ما زلت تشاهد. إعلانك الأول هدية - مجاناً - بدون بطاقة - خلال 30 ثانية.</p><button onclick="openLoginModal()">🚀 سجّل الآن مجاناً - قبل فوات الأوان</button><p style="font-size:12px">العرض المجاني ينتهي الليلة - سجّل أكثر من 5,214 تاجراً - تبقى 3 مقاعد</p></div>
+<section><div class="createAdTrigger"><h2>هل أنت جاهز للبدء؟</h2><p class="sub">اضغط الزر - ستظهر لك القائمة</p><button onclick="showForm()" style="width:100%;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800">+ إنشاء إعلان جديد</button></div></section>
+<div class="fear"><h2>⚠️ إن لم تسجّل الآن - ستندم غداً</h2><p style="font-size:13px;margin-top:6px">منافسك الآن ينشر إعلانه عبر Advex AI ويستحوذ على عملائك - وأنت ما زلت تشاهد. إعلانك الأول هدية - مجاناً - بدون بطاقة - خلال 30 ثانية.</p><button onclick="openLoginModal()">🚀 سجّل الآن مجاناً - قبل فوات الأوان</button><p style="font-size:12px">العرض المجاني ينتهي الليلة - سجّل أكثر من 5,214 تاجراً - تبقى 3 مقاعد</p></div>
 </div>
 <div id="view-create-account" class="view"><section><button class="backBtn" onclick="goLanding()">← رجوع</button><div class="formWrap" style="text-align:center"><h2>إنشاء حسابك</h2><p class="sub">أكمل بياناتك للمتابعة</p><img id="accAvatar" class="avatarBig" src=""><label style="display:block;text-align:right;font-size:13px;font-weight:700">اسمك - يمكنك تغييره</label><input id="accName" class="input"><label style="display:block;text-align:right;font-size:13px;font-weight:700">البريد الإلكتروني</label><input id="accEmail" class="input" readonly style="color:#94a3b8"><label style="display:block;text-align:right;font-size:13px;font-weight:700">صورة الملف الشخصي - اختياري</label><input type="file" id="accPicInput" accept="image/*" class="input" onchange="previewPic(event)"><button class="bigBtn" style="background:#22c55e;color:#fff" onclick="finishCreateAccount()">إنشاء حساب ✅</button><p style="font-size:12px;color:#94a3b8;margin-top:8px">إذا لم تضف صورة - سنستخدم صورة افتراضية</p></div></section></div>
-<div id="view-home" class="view"><section><h2 style="text-align:right" id="welcomeText">مرحباً بك 👋</h2><p id="quotaText" style="font-size:13px;color:#a5b4fc;margin:6px 0">🔢 المتبقي لك ... إعلان</p><p style="font-size:13px;color:#cbd5e1">هل أنت جاهز للبيع اليوم؟ أنشئ إعلانك الجديد خلال 30 ثانية، أو ارجع إلى إعلاناتك السابقة وانسخها وانشرها.</p><button class="bigBtn" style="background:#22c55e;color:#fff" onclick="goCreateAd()">➕ إنشاء إعلان جديد</button><button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="goToAccount()">👤 حسابي</button><button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="goMyAds()">📋 إعلاناتي السابقة ←</button></section></div>
+<div id="view-home" class="view"><section><h2 style="text-align:right" id="welcomeText">مرحباً بك 👋</h2><p id="quotaText" style="font-size:13px;color:#a5b4fc;margin:6px 0">🔢 المتبقي لك ... إعلان</p>
+<p style="font-size:13px;color:#cbd5e1">هل أنت جاهز للبيع اليوم؟ أنشئ إعلانك الجديد خلال 30 ثانية، أو ارجع إلى إعلاناتك السابقة وانسخها وانشرها.</p>
+<div style="background:#1e1b4b;border:1px solid #a78bfa;border-radius:14px;padding:12px;text-align:center;margin:12px 0">
+<p style="font-size:13px;color:#ddd6fe">🖼️ رصيد الصور: <b id="homeImageCreditsCount">1</b> صورة</p>
+<p style="font-size:13px;color:#fde68a;font-weight:800;margin:8px 0">أكمل عرض و أحصل على 10 صور الآن ✨</p>
+<button class="goldImageBtn superGlow" onclick="openOfferModal()">أحصل على 10 صور مجاناً ✨</button>
+</div>
+<button class="bigBtn" style="background:#22c55e;color:#fff" onclick="goCreateAd()">+ إنشاء إعلان جديد</button><button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="goMyAds()">📋 إعلاناتي السابقة ←</button></section></div>
 <div id="view-create-ad" class="view"><section><button class="backBtn" onclick="backFromCreate()">← رجوع</button><div class="formWrap"><h3>إنشاء إعلان جديد</h3><p class="trial" id="trialMsg">تجربة مجانية - لمرة واحدة فقط - بدون تسجيل</p><div id="userInfo" style="text-align:center;font-size:13px;color:#a5b4fc"></div><div id="quota" style="text-align:center;font-size:12px;color:#94a3b8;margin:4px 0"></div>
 <form id="adForm">
 <label>1. اسم المنتج / الخدمة / الموقع / التطبيق *</label><input id="product" placeholder="مثال: عطر عود ملكي">
@@ -155,15 +176,15 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
 <label>8. التوصيل (اختياري)</label><input id="delivery" placeholder="مثال: توصيل مجاني داخل الرياض فقط">
 <label>9. طريقة الاستلام (اختياري)</label><select id="pickupMethod"><option value="">اختر</option><option>توصيل للمنزل</option><option>استلام من المتجر</option><option>شحن</option></select>
 <label>10. رقم الواتساب (اختياري)</label><input id="whatsapp" placeholder="مثال: 00966500000000">
-<label>12. طول الإعلان *</label><select id="length"><option value="">اختر طول الإعلان *</option><option>قصير</option><option>متوسط</option><option>طويل</option></select>
-<label>13. المنصة (اختياري)</label><select id="platform"><option>جميع المنصات</option><option>فيسبوك</option><option>واتساب</option><option>تيك توك</option><option>انستقرام</option></select>
-<label>14. اسم المتجر / الخدمة / الموقع / التطبيق *</label><input id="shopName" placeholder="مثال: متجر النور">
-<label>15. العرض / الخصم (اختياري)</label><input id="offer" placeholder="مثال: خصم 20% اليوم فقط">
-<label>16. الجمهور المستهدف (اختياري)</label><select id="audience"><option>الجميع</option><option>نساء</option><option>رجال</option><option>شباب</option><option>عائلات</option></select>
-<label>17. نبرة الإعلان (اختياري)</label><select id="tone"><option>حماسية</option><option>رسمية</option><option>مرحة</option><option>عاطفية</option><option>مقنعة</option></select>
-<label>18. رابط الصفحة (اختياري)</label><input id="pageLink" placeholder="رابط فيسبوك / انستقرام">
-<label>19. هل لديك صورة؟</label><select id="hasImage"><option>أرغب في إنشاء صورة للإعلان</option><option>لدي صورة جاهزة</option><option>لا أحتاج صورة</option></select>
-<label>20. رابط الخدمة / الموقع / التطبيق (اختياري)</label><input id="serviceLink" placeholder="رابط واتساب / المتجر">
+<label>11. طول الإعلان *</label><select id="length"><option value="">اختر طول الإعلان *</option><option>قصير</option><option>متوسط</option><option>طويل</option></select>
+<label>12. المنصة (اختياري)</label><select id="platform"><option>جميع المنصات</option><option>فيسبوك</option><option>واتساب</option><option>تيك توك</option><option>انستقرام</option></select>
+<label>13. اسم المتجر / الخدمة / الموقع / التطبيق *</label><input id="shopName" placeholder="مثال: متجر النور">
+<label>14. العرض / الخصم (اختياري)</label><input id="offer" placeholder="مثال: خصم 20% اليوم فقط">
+<label>15. الجمهور المستهدف (اختياري)</label><select id="audience"><option>الجميع</option><option>نساء</option><option>رجال</option><option>شباب</option><option>عائلات</option></select>
+<label>16. نبرة الإعلان (اختياري)</label><select id="tone"><option>حماسية</option><option>رسمية</option><option>مرحة</option><option>عاطفية</option><option>مقنعة</option></select>
+<label>17. رابط الصفحة (اختياري)</label><input id="pageLink" placeholder="رابط فيسبوك / انستقرام">
+<label>18. هل لديك صورة؟</label><select id="hasImage"><option>أرغب في إنشاء صورة للإعلان</option><option>لدي صورة جاهزة</option><option>لا أحتاج صورة</option></select>
+<label>19. رابط الخدمة / الموقع / التطبيق (اختياري)</label><input id="serviceLink" placeholder="رابط واتساب / المتجر">
 <button type="submit" id="createBtn" class="createBtn">✨ توليد الإعلان</button>
 <button type="button" id="recreateBtn" style="display:none;width:100%;background:#7c3aed;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800;margin-top:8px" onclick="submitRecreate()">🔁 إعادة إنشاء بصيغة أخرى</button>
 </form>
@@ -177,24 +198,30 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
   <div class="copyRow" style="justify-content:center;margin:10px 0;">
     <button class="iconCopyBtn" onclick="copyText('adResultText', this)" title="نسخ الإعلان"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><rect x="3" y="3" width="12" height="12" rx="2"/></svg></button>
     <button class="shareBtn" onclick="shareText('adResultText', this)" title="مشاركة الإعلان"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg></button>
-    <button class="rateBtn" onclick="rateAd(1,this)" title="أعجبني"><svg viewBox="0 0 24 24"><path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0 12h9.5a2 2 0 0 0 1.8-1.2l2.2-5.5A2 2 0 0 0 18.6 13H14l.8-3.6A2 2 0 0 0 12.8 7L9 10.5V10"/></svg></button>
+    <button class="rateBtn" onclick="rateAd(1,this)" title="أعجبني"><svg viewBox="0 0 24 24"><path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0-12h9.5a2 2 0 0 0 1.8-1.2l2.2-5.5A2 2 0 0 0 18.6 13H14l.8-3.6A2 2 0 0 0 12.8 7L9 10.5V10"/></svg></button>
     <button class="rateBtn" onclick="rateAd(-1,this)" title="لم يعجبني"><svg viewBox="0 0 24 24"><path d="M7 14V2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3zm0-12h9.5a2 2 0 0 1 1.8 1.2l2.2 5.5A2 2 0 0 1 18.6 11H14l.8 3.6A2 2 0 0 1 12.8 17L9 13.5V14"/></svg></button>
   </div>
   <button class="goldImageBtn" onclick="goToStudioFromResult()">إنشاء صورة للإعلان ✨</button>
   <p style="text-align:center;font-size:11px;color:#94a3b8;margin-top:6px;">سيتم إنشاء صورة احترافية لإعلانك خلال لحظات</p>
-  <div class="result-actions"><button class="bigBtn" style="background:#22c55e;color:#fff" onclick="goCreateAd()">➕ إنشاء إعلان جديد</button><button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="goMyAds()">عرض في إعلاناتي ←</button></div>
+  <div class="result-actions"><button class="bigBtn" style="background:#22c55e;color:#fff" onclick="goCreateAd()">+ إنشاء إعلان جديد</button><button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="goMyAds()">عرض في إعلاناتي ←</button></div>
   <textarea id="adText" readonly style="display:none;"></textarea>
   <textarea id="imagePrompt" readonly style="display:none;"></textarea>
 </div>
 <div id="history" style="display:none"></div></div></section></div>
 <div id="view-edit-profile" class="view"><section><button class="backBtn" onclick="goHome()">← رجوع</button><div class="formWrap" style="text-align:center"><h2>تعديل بيانات الملف الشخصي</h2><p class="sub">عدّل اسمك أو صورتك ثم اضغط حفظ</p><img id="editAvatar" class="avatarBig" src=""><label style="display:block;text-align:right;font-size:13px;font-weight:700">اسمك</label><input id="editName" class="input"><label style="display:block;text-align:right;font-size:13px;font-weight:700">البريد الإلكتروني</label><input id="editEmail" class="input" readonly style="color:#94a3b8"><label style="display:block;text-align:right;font-size:13px;font-weight:700">صورة الملف الشخصي</label><input type="file" id="editPicInput" accept="image/*" class="input" onchange="previewEditPic(event)"><button class="bigBtn" style="background:#22c55e;color:#fff" onclick="saveProfileEdit()">حفظ التعديل ✅</button></div></section></div>
-<div id="view-my-ads" class="view"><section><button class="backBtn" onclick="goHome()">← رجوع</button><h2 style="text-align:right">📋 إعلاناتي السابقة</h2><p class="sub">اضغط على اسم الإعلان لعرضه كاملاً</p><div id="bulkBar"><span id="selectedCount">0 محدد</span><button onclick="deleteSelectedAds()">حذف 🗑️</button></div><div id="myAdsList"></div></section></div>
+<div id="view-my-ads" class="view"><section><button class="backBtn" onclick="goHome()">← رجوع</button><h2 style="text-align:right">📋 إعلاناتي السابقة</h2><p class="sub">اضغط على اسم الإعلان لعرضه كاملاً</p><div id="bulkBar"><span id="selectedCount">0 محدد</span><button onclick="deleteSelectedAds()">حذف 🗑️</button></div><div id="myAdsList"></div><div id="myImagesList" style="display:none"></div>
+<div class="myAdsTabsBottom">
+<button id="tabTextAds" class="myAdsTab active" onclick="switchMyAdsTab('text')">الإعلانات النصية</button>
+<div class="myAdsTabDivider"></div>
+<button id="tabImageAds" class="myAdsTab" onclick="switchMyAdsTab('images')">الصور</button>
+</div>
+</section></div>
 <div id="view-ad-detail" class="view"><section><button class="backBtn" onclick="goMyAds()">← رجوع</button><h2 id="detailTitle" style="text-align:right"></h2>
 <div class="adBigBox"><b style="font-size:14px;">الإعلان</b><p id="detailText" style="margin-top:10px;"></p></div>
 <p id="detailImagePrompt" style="display:none;"></p>
 <div id="detailGeneratedImageWrap" style="display:none;margin:10px 0"><img id="detailGeneratedImage" style="width:100%;border-radius:14px;min-height:200px;aspect-ratio:1/1;object-fit:cover"></div>
 <div class="copyRow" style="justify-content:center;margin:12px 0">
-<button class="rateBtn" onclick="rateAd(1,this)" title="أعجبني"><svg viewBox="0 0 24 24"><path d="M7 10v12H4a2 2 0 0 0-2-2v-8a2 2 0 0 0 2-2h3zm0-12h9.5a2 2 0 0 1 1.8 1.2l2.2 5.5A2 2 0 0 1 18.6 11H14l.8 3.6A2 2 0 0 1 12.8 17L9 13.5V14"/></svg></button>
+<button class="rateBtn" onclick="rateAd(1,this)" title="أعجبني"><svg viewBox="0 0 24 24"><path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0-12h9.5a2 2 0 0 1 1.8 1.2l2.2 5.5A2 2 0 0 1 18.6 11H14l.8-3.6A2 2 0 0 1 12.8 17L9 13.5V14"/></svg></button>
 <button class="rateBtn" onclick="rateAd(-1,this)" title="لم يعجبني"><svg viewBox="0 0 24 24"><path d="M7 14V2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3zm0-12h9.5a2 2 0 0 1 1.8 1.2l2.2 5.5A2 2 0 0 1 18.6 11H14l.8 3.6A2 2 0 0 1 12.8 17L9 13.5V14"/></svg></button>
 <span style="font-size:12px;color:#94a3b8">قيّم الإعلان</span>
 </div>
@@ -214,31 +241,133 @@ button:active{transform:scale(.95);box-shadow:0 0 20px rgba(0,255,136,.9)!import
 </section></div>
 <div id="tryArea" style="display:none"></div><div id="appBox" style="display:none"></div><div id="loginRequiredBox" style="display:none"></div>
 <div id="trialDoneBox" style="display:none;text-align:center;padding:16px;background:#1a1f3a;margin:16px;border-radius:14px"><b>انتهت تجربتك المجانية</b><p style="font-size:13px;color:#94a3b8">سجّل الآن للمتابعة مجاناً - 10 إعلانات يومياً</p><button onclick="openLoginModal()" style="background:#a855f7;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:800;margin-top:8px">تسجيل الدخول مجاناً</button></div>
-<div id="loginModal" class="modal"><div class="modalBox"><h3>مرحباً بك في Sellora AI</h3><p style="font-size:13px;color:#94a3b8;margin:6px 0">سجّل الآن وابدأ مع Sellora AI - 10 إعلانات مجاناً يومياً - إعلانك الأول خلال 30 ثانية</p><div id="g_id_onload" data-client_id="943446170068-r931vbq02vma0ev99173mu13jka15lsm.apps.googleusercontent.com" data-callback="onGoogleLogin" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_blue" data-text="signin_with" data-size="large" data-logo_alignment="left" style="display:flex;justify-content:center;margin-top:10px"></div><button onclick="closeLoginModal()">إغلاق X</button></div></div>
-<div id="feedbackBox" class="modal"><div class="modalBox" style="text-align:right"><h3 style="text-align:center">😔 لماذا لم يعجبك الإعلان؟</h3><p style="font-size:13px;color:#94a3b8;text-align:center">اكتب ملاحظتك - سيتم تحسين الإعلان القادم</p><textarea id="feedbackText" placeholder="مثال: الإعلان طويل - اللهجة غير صحيحة - لا يوجد حماس..." style="width:100%;background:#0f1226;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;min-height:90px;font-size:13.5px;margin-top:10px"></textarea><button onclick="submitFeedback()" style="background:#22c55e!important">إرسال الملاحظة ✅</button><button onclick="closeFeedback()" style="background:#333!important">تخطي</button></div></div>
-<footer>© Sellora AI 2026 - جميع الحقوق محفوظة<br>شروط الاستخدام - سياسة الخصوصية</footer>
-<div id="stickyBar" class="stickyBar"><b>جرّب Sellora AI مجاناً ✨</b><button onclick="showForm()">إنشاء إعلان - مجاناً</button></div>
+<div id="loginModal" class="modal"><div class="modalBox"><button class="modalCloseX" onclick="closeLoginModal()">X</button><h3>مرحباً بك في Advex AI</h3><p style="font-size:13px;color:#94a3b8;margin:6px 0">سجّل الآن وابدأ مع Advex AI - 10 إعلانات مجاناً يومياً - إعلانك الأول خلال 30 ثانية</p><div id="g_id_onload" data-client_id="943446170068-r931vbq02vma0ev99173mu13jka15lsm.apps.googleusercontent.com" data-callback="onGoogleLogin" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-shape="pill" data-theme="filled_blue" data-text="signin_with" data-size="large" data-logo_alignment="left" style="display:flex;justify-content:center;margin-top:10px"></div></div></div>
+<div id="feedbackBox" class="modal"><div class="modalBox" style="text-align:right"><button class="modalCloseX" onclick="closeFeedback()">X</button><h3 style="text-align:center">😔 لماذا لم يعجبك الإعلان؟</h3><p style="font-size:13px;color:#94a3b8;text-align:center">اكتب ملاحظتك - سيتم تحسين الإعلان القادم</p><textarea id="feedbackText" placeholder="مثال: الإعلان طويل - اللهجة غير صحيحة - لا يوجد حماس..." style="width:100%;background:#0f1226;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;min-height:90px;font-size:13.5px;margin-top:10px"></textarea><button onclick="submitFeedback()" style="background:#22c55e!important">إرسال الملاحظة ✅</button><button onclick="closeFeedback()" style="background:#333!important">تخطي</button></div></div>
+<div id="offerModal" class="modal"><div class="modalBox" style="max-width:420px;text-align:center">
+<button class="modalCloseX" onclick="closeOfferModal()">X</button>
+<h3>🎁 أحصل على 10 صور مجاناً ✨</h3>
+<p style="font-size:13px;color:#fde68a;font-weight:800;margin:10px 0">رصيدك صفر - أكمل عرض وأحصل على 10 صور الآن ✨</p>
+<button onclick="openAdswedOffers()" style="background:#FFD700!important;color:#111!important;font-weight:800;font-size:15px!important;padding:14px!important">أكمل عرض وأحصل على 10 صور الآن ✨</button>
+</div></div>
+<footer>© Advex AI 2026 - جميع الحقوق محفوظة<br>شروط الاستخدام - سياسة الخصوصية</footer>
+<div id="stickyBar" class="stickyBar"><b>جرّب Advex AI مجاناً ✨</b><button onclick="showForm()">إنشاء إعلان - مجاناً</button></div>
 <script>
 function getUserId(){ const token = localStorage.getItem('token') || localStorage.getItem('sellora_token') || ''; if(!token) return 'guest'; try{ const payload = JSON.parse(atob(token.split('.')[1])); return payload.email || payload.sub || 'guest'; }catch(e){ return 'guest'; } }
 function saveToDevice(key, value){ const userId = getUserId(); try{ localStorage.setItem(`sellora_${userId}_${key}`, typeof value === 'string' ? value : JSON.stringify(value)); }catch(e){} }
 function saveLoginData(user, token){ if(!user) return; saveToDevice('login', { token, email: user.email, name: user.name, pic: user.pic || user.picture || '', lastLogin: Date.now() }); saveToDevice('profile', { name: user.name, email: user.email, pic: user.pic || user.picture || '', phone: user.phone || '', shopName: user.shopName || '' }); }
-function goToStudio(adDate){ if(!adDate) adDate = window.currentAdDateForImage || window.lastCreatedAdDate; if(!adDate){ alert('يرجى إنشاء الإعلان أولاً'); return; } window.location.href = window.SITE_URL + `/image-studio.html?adDate=${adDate}`; }
+async function goToStudio(adDate){ if(!adDate) adDate = window.currentAdDateForImage || window.lastCreatedAdDate; if(!adDate){ alert('يرجى إنشاء الإعلان أولاً'); return; } await refreshImageCredits(); if(getImageCredits()<=0){ openOfferModal(); return; } window.location.href = window.SITE_URL + `/image-studio.html?adDate=${adDate}`; }
 function goToStudioFromDetail(){ goToStudio(window.currentAdDateForImage); }
 function goToStudioFromResult(){ goToStudio(window.lastCreatedAdDate || window.currentAdDateForImage); }
-function goToAccount(){ const t = localStorage.getItem('token') || localStorage.getItem('sellora_token') || ''; if(!t){ openLoginModal(); return; } location.href = window.SITE_URL + '/dash'; }
-async function refreshImageCredits(){ const token = localStorage.getItem('token'); if(!token) return; try{ const res = await fetch(window.API_BASE + '/api/image-credits', { headers: { Authorization: 'Bearer ' + token } }); const data = await res.json(); if(data.showCredits){ const bar = document.getElementById('imageCreditsBar'); const countEl = document.getElementById('imageCreditsCount'); if(bar && countEl){ bar.style.display='block'; countEl.textContent = data.credits; saveToDevice('imageCredits', data.credits); } } }catch(e){} }
-window.addEventListener('load', ()=>{ setTimeout(refreshImageCredits, 800); });
+function goToAccount(){ const t = localStorage.getItem('token') || localStorage.getItem('sellora_token') || ''; if(!t){ openLoginModal(); return; } location.href = window.SITE_URL + '/dash.html'; }
+function getCreditsKey(){ return `sellora_${getUserId()}_image_credits`; }
+function getImageCredits(){ try{ const v = localStorage.getItem(getCreditsKey()); if(v!==null) return parseInt(v)||0; }catch(e){} const t = localStorage.getItem('token')||localStorage.getItem('sellora_token')||''; return t ? 1 : 0; }
+function setImageCredits(n){ try{ localStorage.setItem(getCreditsKey(), String(n)); }catch(e){} const a=document.getElementById('imageCreditsCount'); if(a) a.textContent=n; const b=document.getElementById('homeImageCreditsCount'); if(b) b.textContent=n; const bar=document.getElementById('imageCreditsBar'); if(bar) bar.style.display='block'; saveToDevice('imageCredits', n); }
+function updateCreditsUI(){ const c=getImageCredits(); const a=document.getElementById('imageCreditsCount'); if(a) a.textContent=c; const b=document.getElementById('homeImageCreditsCount'); if(b) b.textContent=c; }
+function openOfferModal(){ const t=localStorage.getItem('token')||localStorage.getItem('sellora_token')||''; if(!t){ openLoginModal(); return; } document.getElementById('offerModal').classList.add('show'); }
+function closeOfferModal(){ document.getElementById('offerModal').classList.remove('show'); if(window._offerPoll){ clearInterval(window._offerPoll); window._offerPoll=null; } }
+async function openAdswedOffers(){
+  const token = localStorage.getItem('token')||localStorage.getItem('sellora_token')||'';
+  if(!token){ openLoginModal(); return; }
+  let offerUrl = window.ADSWED_OFFER_URL;
+  try{
+    const res = await fetch(window.API_BASE + '/api/offerwall/url', { headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    if(data && data.url) offerUrl = data.url;
+  }catch(e){}
+  if(!offerUrl || offerUrl.includes('your-adswedmedia-offerwall-link')){ alert('رابط العرض غير جاهز حالياً - حاول بعد قليل'); return; }
+  window.open(offerUrl, '_blank');
+  closeOfferModal();
+  const before = getImageCredits();
+  window._offerPoll = setInterval(async ()=>{
+    await refreshImageCredits();
+    if(getImageCredits() > before){ clearInterval(window._offerPoll); window._offerPoll=null; }
+  }, 5000);
+  setTimeout(()=>{ if(window._offerPoll){ clearInterval(window._offerPoll); window._offerPoll=null; } }, 10*60*1000);
+}
+function copySiteLink(btn){
+  const txtEl = document.getElementById('detailText');
+  const txt = txtEl ? (txtEl.innerText || txtEl.textContent || '') : '';
+  const link = (window.SITE_URL || '') + '/';
+  const full = txt ? (txt + '\n\n' + link) : link;
+  try{ navigator.clipboard.writeText(full); }catch(e){ const ta=document.createElement('textarea'); ta.value=full; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  if(btn){ const old=btn.innerHTML; btn.innerHTML='✅ تم النسخ'; btn.classList.add('copied'); setTimeout(()=>{ btn.innerHTML=old; btn.classList.remove('copied'); },1500); }
+  else alert('تم نسخ الإعلان ✅');
+}
+async function refreshImageCredits(){
+  const token = localStorage.getItem('token')||localStorage.getItem('sellora_token')||'';
+  if(!token){ updateCreditsUI(); return; }
+  try{
+    const res = await fetch(window.API_BASE + '/api/image-credits', { headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    const pending = data.pending ?? data.credits ?? 0;
+    if(pending > 0){
+      const cur = getImageCredits();
+      setImageCredits(cur + pending);
+      try{ await fetch(window.API_BASE + '/api/credits/claim', { method:'POST', headers: { Authorization: 'Bearer ' + token } }); }catch(e){}
+    } else {
+      updateCreditsUI();
+    }
+  }catch(e){ updateCreditsUI(); }
+}
+window.addEventListener('load', ()=>{ updateCreditsUI(); setTimeout(refreshImageCredits, 800); });
 (function(){
   const params = new URLSearchParams(location.search);
   const token = localStorage.getItem('token') || localStorage.getItem('sellora_token') || '';
   const wantsLogin = params.has('login'); const wantsAccount = params.has('account');
-  if((wantsLogin || wantsAccount) && token){ location.href = window.SITE_URL + '/dash'; return; }
+  if((wantsLogin || wantsAccount) && token){ location.href = window.SITE_URL + '/dash.html'; return; }
   if(wantsLogin && !token){ window.addEventListener('load', () => { setTimeout(() => { if(typeof openLoginModal === 'function') openLoginModal(); }, 500); }); }
   if(params.has('create') && token){ window.addEventListener('load', () => { setTimeout(() => { if(typeof goCreateAd === 'function') goCreateAd(); }, 600); }); }
+  if(params.has('myads') && token){ window.addEventListener('load', () => { setTimeout(() => { if(typeof goMyAds === 'function') goMyAds(); }, 600); }); }
+  if(params.has('offer') && token){ window.addEventListener('load', () => { setTimeout(() => { if(typeof openOfferModal === 'function') openOfferModal(); }, 600); }); }
 })();
 </script>
 <script>(function(){ try{ var token = localStorage.getItem('token') || localStorage.getItem('sellora_token') || localStorage.getItem('tajer_token') || localStorage.getItem('jwt'); var trialMsg = document.getElementById('trialMsg'); var trialDone = document.getElementById('trialDoneBox'); if(token){ if(trialMsg) trialMsg.style.display='none'; if(trialDone) trialDone.style.display='none'; } }catch(e){} })();</script>
 <script>window.addEventListener('load', ()=>{ setTimeout(()=>{ if(typeof showSocialBarForce === 'function') showSocialBarForce('دخول الموقع - بعد 3 ثواني'); }, 3000); });</script>
+<script>
+let _myAdsTabIndex = 'text';
+function switchMyAdsTab(tab){
+  _myAdsTabIndex = tab;
+  const t1 = document.getElementById('tabTextAds');
+  const t2 = document.getElementById('tabImageAds');
+  const list = document.getElementById('myAdsList');
+  const imgs = document.getElementById('myImagesList');
+  if(!t1 || !t2) return;
+  if(tab === 'text'){
+    t1.classList.add('active'); t2.classList.remove('active');
+    if(list) list.style.display = 'block';
+    if(imgs) imgs.style.display = 'none';
+    if(typeof renderMyAds === 'function') renderMyAds();
+  } else {
+    t2.classList.add('active'); t1.classList.remove('active');
+    if(list) list.style.display = 'none';
+    if(imgs) imgs.style.display = 'block';
+    renderMyImagesIndex();
+  }
+}
+function renderMyImagesIndex(){
+  const elm = document.getElementById('myImagesList');
+  if(!elm) return;
+  let ads = [];
+  try{
+    const uid = getUserId();
+    const raw = localStorage.getItem('sellora_' + uid + '_ads');
+    if(raw) ads = JSON.parse(raw) || [];
+    if(window._myAdsCache && window._myAdsCache.length) ads = window._myAdsCache;
+    if(typeof getAds === 'function'){ const g = getAds(); if(g && g.length) ads = g; }
+  }catch(e){}
+  const withImages = (ads || []).filter(a => (a.payload && a.payload.generatedImage) || a.generatedImage);
+  if(!withImages.length){
+    elm.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:20px">لسه ما عملت أي صورة<br>أنشئ إعلان، بعدين دوس إنشاء صورة للإعلان</p>';
+    return;
+  }
+  elm.innerHTML = '<div class="myImagesGrid">' + withImages.map((a) => {
+    const img = (a.payload && a.payload.generatedImage) || a.generatedImage;
+    const name = String(a.product || 'إعلان').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const idx = (ads || []).indexOf(a);
+    return '<div onclick="openAd(' + idx + ')" style="cursor:pointer"><img src="' + img + '"><p>' + name + '</p></div>';
+  }).join('') + '</div>';
+}
+</script>
 <script src="app.js"></script>
-</body>
+</body> 
   </html>
