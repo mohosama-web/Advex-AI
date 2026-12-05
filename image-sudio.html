@@ -3,161 +3,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استوديو الصور - Advex AI</title>
-<script>const API_BASE='https://sellora-ai-api.mohosamazx3.workers.dev';const SITE_URL='https://advex-ai.pages.dev';const DASH_URL=SITE_URL+'/dash.html';const HOME_URL=SITE_URL+'/';</script>
+<title>استوديو الصور - Qadvix AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0f1226;color:#fff;font-family:system-ui,sans-serif;padding:16px;padding-bottom:30px}
-header{display:flex;justify-content:space-between;align-items:center}
-header b{font-size:18px}header b span{color:#a78bfa}
-.card{background:#1a1f3a;border:1px solid #2a2f55;border-radius:16px;padding:14px;margin-top:12px}
-.input{width:100%;background:#0f1226;border:1px solid #333;color:#fff;padding:11px;border-radius:10px;margin:8px 0;font-size:14px}
-label{display:block;font-size:13px;font-weight:700}
-.bigBtn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer}
-.backBtn{background:#333!important;color:#fff!important;border:none!important;padding:10px 16px;border-radius:10px;margin-bottom:10px;cursor:pointer}
-img{width:100%;border-radius:14px;display:block;background:#2a2f55;min-height:200px}
-.gold{width:100%!important;background:linear-gradient(45deg,#FFD700,#FFA500)!important;color:#111!important;border:none!important;padding:13px!important;border-radius:12px!important;font-weight:800!important;font-size:15px!important;cursor:pointer!important;margin-top:10px!important}
-.preview{width:100%;border-radius:14px;display:none;margin-top:10px}
-.imageWrap{position:relative;margin-top:12px;display:none}
-.imageWrap img{width:100%;border-radius:14px;min-height:260px;aspect-ratio:1/1;object-fit:cover;cursor:pointer}
-.floatRow{position:absolute;bottom:12px;left:0;right:0;display:none;justify-content:center;gap:10px;z-index:10}
-.circleBtn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;background:#000!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;box-shadow:0 4px 14px rgba(0,0,0,.6)!important}
-.circleBtn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.circleBtn:active{transform:scale(.92)}
-.circleBtn.active{border-color:#22c55e!important}
-.circleBtn.active svg{stroke:#22c55e}
-.circleBtn.dislikeActive{border-color:#ef4444!important}
-.circleBtn.dislikeActive svg{stroke:#ef4444}
-.creditsBar{text-align:center;background:#1e1b4b;border:1px solid #a78bfa;border-radius:12px;padding:8px 12px;margin-top:12px;font-size:13px;color:#ddd6fe}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;align-items:center;justify-content:center;padding:16px}
-.modal.show{display:flex}
-.modalBox{background:#000!important;border:1px solid #333!important;border-radius:14px!important;padding:20px 16px!important;width:100%;max-width:340px!important;text-align:center!important;position:relative!important}
-.modalCloseX{position:absolute!important;top:8px!important;left:8px!important;width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;background:#333!important;color:#fff!important;border:none!important;border-radius:50%!important;font-size:16px!important;cursor:pointer!important;z-index:999!important;box-shadow:none!important;margin:0!important}
-.modalBox h3{font-size:16px;margin-bottom:8px}
-.modalBox p{font-size:13px;color:#94a3b8}
-.modalBox textarea{width:100%;background:#0f1226;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;min-height:90px;font-size:13.5px;margin-top:10px}
-.modalBox button{width:100%;padding:10px;border:none;border-radius:10px;font-weight:800;margin-top:10px;cursor:pointer}
-#fullscreenViewer{display:none;position:fixed;inset:0;background:#000!important;z-index:2000;flex-direction:column}
-#fullscreenViewer.show{display:flex}
-#fullscreenViewer .fsClose{position:absolute;top:12px;left:12px;z-index:10;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:none;font-size:18px;cursor:pointer}
-#fullscreenImg{flex:1;width:100%;min-height:0;object-fit:contain;background:#000!important;border-radius:0;cursor:pointer}
-.fsFloatRow{display:flex;justify-content:center;gap:10px;padding:16px 12px 22px;background:#000}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0f172a;color:#fff;min-height:100vh}
+.top{position:sticky;top:0;z-index:10;background:#1e293b;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155}
+.top b{font-size:17px;display:flex;align-items:center;gap:8px}
+.top button{background:#22c55e;color:#fff;border:none;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px}
+.top button.back{background:#334155}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h3{margin-bottom:8px;font-size:16px}
+.card p{color:#94a3b8;font-size:13px;line-height:1.7}
+label{font-size:13px;color:#cbd5e1;display:block;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0f172a;border:1px solid #334155;border-radius:10px;color:#fff;padding:11px;font-family:inherit;font-size:14px}
+textarea{resize:vertical;min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{width:100%;background:#22c55e;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.6}
+.btn2{width:100%;background:#0ea5e9;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btnGray{width:100%;background:#334155;color:#fff;border:none;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.preview{width:100%;border-radius:14px;border:1px solid #334155;display:none;min-height:200px;object-fit:cover;background:#0f172a}
+.loading{display:none;text-align:center;padding:20px;color:#94a3b8}
+.spinner{width:36px;height:36px;border:3px solid #334155;border-top-color:#22c55e;border-radius:50%;margin:0 auto 10px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.credits{position:fixed;bottom:16px;left:16px;right:16px;max-width:400px;margin:auto;background:#1e293b;border:1px solid #f59e0b;border-radius:14px;padding:12px;text-align:center;display:none;z-index:20}
+.credits b{color:#fbbf24}
+.credits button{background:#f59e0b;color:#000;border:none;padding:9px 16px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:8px;width:100%}
+.small{font-size:12px;color:#94a3b8;text-align:center;margin-top:8px}
+.hidden{display:none!important}
+.ui-ic{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
-<header><b>Advex <span>AI</span></b></header>
-<button class="backBtn" onclick="location.href=HOME_URL">← رجوع</button>
-<h2 style="text-align:center">✨ استوديو الصور</h2>
-<p style="text-align:center;font-size:13px;color:#94a3b8;margin-top:6px">سيتم إنشاء صورة احترافية لإعلانك خلال لحظات</p>
-<div class="creditsBar">🖼️ رصيد الصور: <b id="creditsCount">1</b> صورة</div>
-<div class="card">
-<label>📝 نص الإعلان</label>
-<textarea id="adText" class="input" rows="4" readonly></textarea>
-<label>🖼️ وصف الصورة (سيتم تحسينه تلقائياً)</label>
-<textarea id="imagePrompt" class="input" rows="3"></textarea>
-<label>📸 ارفع صورة منتجك (اختياري - للحفاظ على شكل المنتج)</label>
-<input type="file" id="productImage" accept="image/*" class="input">
-<img id="productPreview" class="preview">
-<label>🎨 نمط الصورة</label>
-<select id="style" class="input"><option>احترافي - ستوديو</option><option>طبيعي - إضاءة طبيعية</option><option>فاخر - خلفية داكنة</option><option>ملون - حيوي</option></select>
-<button class="gold" id="genBtn" onclick="generateImage()">✨ إنشاء الصورة الآن</button>
-<p id="status" style="text-align:center;font-size:13px;color:#fde68a;margin-top:10px;display:none">جارٍ إنشاء الصورة... ⏳</p>
-<div class="imageWrap" id="imageWrap">
-<img id="resultImg" src="" onclick="openFullscreen()">
+<div class="top">
+  <button class="back" onclick="goBack()">← رجوع</button>
+  <b><svg class="ui-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg> استوديو الصور</b>
+  <button onclick="goHome()"><svg class="ui-ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg> الرئيسية</button>
 </div>
-<div id="actions" style="display:none">
-<button class="bigBtn" style="background:#22c55e;color:#fff" onclick="location.href=HOME_URL+'?create=1'">+ إنشاء إعلان جديد</button>
-<button class="bigBtn" style="background:#7c3aed;color:#fff" onclick="location.href=HOME_URL+'?myads=1'">📋 إعلاناتي السابقة</button>
+<div class="wrap">
+  <div class="card">
+    <h3>رصيدك: <span id="creditsCount">...</span> صورة</h3>
+    <p>تستهلك كل صورة 1 من رصيدك. انتهى رصيدك؟ أكمل مهمة واحصل على 10 مجاناً.</p>
+  </div>
+  <div class="card">
+    <h3>1. بيانات الإعلان</h3>
+    <div class="row">
+      <div>
+        <label>اسم المنتج</label>
+        <input id="product" placeholder="مثال: عطر عود ملكي">
+      </div>
+      <div>
+        <label>التصنيف</label>
+        <input id="category" placeholder="مثال: عطور">
+      </div>
+    </div>
+    <label>وصف المنتج / مميزاته</label>
+    <textarea id="productFeatures" placeholder="مثال: ثبات 24 ساعة، علبة فاخرة..."></textarea>
+    <div class="row">
+      <div>
+        <label>السعر (اختياري)</label>
+        <input id="price" placeholder="مثال: 15000 جنيه">
+      </div>
+      <div>
+        <label>العرض (اختياري)</label>
+        <input id="offer" placeholder="مثال: خصم 20% اليوم فقط">
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>2. صورة المنتج (اختياري)</h3>
+    <p>إذا كان لديك صورة حقيقية لمنتجك - ارفعها - وسنحافظ عليها كما هي - وسنحسّن الخلفية فقط.</p>
+    <label>رفع صورة المنتج</label>
+    <input type="file" id="productImageInput" accept="image/*" onchange="previewProductImage(event)">
+    <img id="productImagePreview" class="preview" style="margin-top:10px">
+    <button class="btnGray" onclick="clearProductImage()"><svg class="ui-ic" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg> حذف صورة المنتج</button>
+  </div>
+  <div class="card">
+    <h3>3. وصف الصورة</h3>
+    <label>وصف الصورة - اكتبه أو دع الموقع يكتبه لك</label>
+    <textarea id="imagePrompt" placeholder="مثال: Professional advertising photo for luxury oud perfume, golden background, bright light..."></textarea>
+    <button class="btn2" onclick="generatePromptOnly()"><svg class="ui-ic" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> توليد وصف الصورة تلقائياً</button>
+  </div>
+  <div class="card">
+    <h3>4. النتيجة</h3>
+    <div id="loadingBox" class="loading">
+      <div class="spinner"></div>
+      <div>جارٍ توليد الصورة... قد يستغرق ذلك 30 ثانية</div>
+    </div>
+    <img id="resultImage" class="preview">
+    <p id="noImageText" style="text-align:center;padding:20px">لم يتم توليد أي صورة بعد</p>
+    <button class="btn" id="generateBtn" onclick="generateImage()"><svg class="ui-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg> توليد الصورة - 1 رصيد</button>
+    <button class="btn2" id="downloadBtn" onclick="downloadImage()" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg> تحميل الصورة إلى جهازك</button>
+    <button class="btnGray" id="shareBtn" onclick="shareImage()" style="display:none"><svg class="ui-ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg> مشاركة الصورة</button>
+    <p class="small">يتم حفظ الصورة في جهازك - ويمكنك نشرها في فيسبوك / واتساب / تيك توك</p>
+  </div>
 </div>
+<div id="creditsBox" class="credits">
+  <div><b>انتهى رصيد الصور</b></div>
+  <p style="font-size:13px;color:#94a3b8;margin-top:6px">أكمل مهمة بسيطة واحصل على 10 صور مجاناً</p>
+  <button onclick="openOfferModal()">🎁 احصل على 10 صور مجاناً</button>
+  <button onclick="closeCreditsBox()" style="background:#334155;color:#fff">إغلاق</button>
 </div>
-<div id="fullscreenViewer" onclick="if(event.target.id==='fullscreenViewer'||event.target.id==='fullscreenImg') closeFullscreen()">
-<button class="fsClose" onclick="closeFullscreen()">X</button>
-<img id="fullscreenImg" src="" onclick="closeFullscreen()">
-<div class="fsFloatRow" onclick="event.stopPropagation()">
-<button class="circleBtn" onclick="downloadImage()" title="تحميل الصورة"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></button>
-<button class="circleBtn" onclick="shareImage()" title="مشاركة الصورة"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.7l6.8-4.4M8.6 13.3l6.8 4.4"/></svg></button>
-<button class="circleBtn" onclick="openEditModal()" title="تعديل الصورة"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
-<button class="circleBtn" id="likeBtnFs" onclick="rateImage(1,this)" title="أعجبتني"><svg viewBox="0 0 24 24"><path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3zm0 12h9.5a2 2 0 0 0 1.8-1.2l2.2-5.5A2 2 0 0 0 18.6 13H14l.8-3.6A2 2 0 0 0 12.8 7L9 10.5V10"/></svg></button>
-<button class="circleBtn" id="dislikeBtnFs" onclick="rateImage(-1,this)" title="لم تعجبني"><svg viewBox="0 0 24 24"><path d="M7 14V2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3zm0-12h9.5a2 2 0 0 1 1.8 1.2l2.2 5.5A2 2 0 0 1 18.6 11H14l.8 3.6A2 2 0 0 1 12.8 17L9 13.5V14"/></svg></button>
-</div>
-</div>
-<div id="editModal" class="modal"><div class="modalBox">
-<button class="modalCloseX" onclick="closeEditModal()">X</button>
-<h3>✏️ تعديل الصورة</h3>
-<p>صف التعديل الذي تريده، مثال: اجعل الخلفية بيضاء، كبّر المنتج، أضف إضاءة أقوى</p>
-<textarea id="editText" placeholder="اكتب وصف التعديل هنا..."></textarea>
-<button style="background:#22c55e;color:#fff" onclick="submitEdit()">تطبيق التعديل ✨</button>
-<button style="background:#333;color:#fff" onclick="closeEditModal()">إلغاء</button>
-</div></div>
-<div id="feedbackModal" class="modal"><div class="modalBox">
-<button class="modalCloseX" onclick="closeFeedbackModal()">X</button>
-<h3>😔 لماذا لم تعجبك الصورة؟</h3>
-<p>اكتب ملاحظتك - سيتم تحسين الصورة القادمة</p>
-<textarea id="feedbackText" placeholder="مثال: الصورة داكنة - المنتج صغير - الخلفية غير جميلة..."></textarea>
-<button style="background:#22c55e;color:#fff" onclick="submitImageFeedback()">إرسال الملاحظة ✅</button>
-<button style="background:#333;color:#fff" onclick="closeFeedbackModal()">تخطي</button>
-</div></div>
 <script>
-function getUserId(){const t=localStorage.getItem('token')||localStorage.getItem('sellora_token')||'';if(!t)return'guest';try{return JSON.parse(atob(t.split('.')[1])).email||JSON.parse(atob(t.split('.')[1])).sub||'guest'}catch(e){return'guest'}}
-function getFromDevice(k,d){try{const v=localStorage.getItem(`sellora_${getUserId()}_${k}`);if(v==null)return d;try{return JSON.parse(v)}catch(e){return v}}catch(e){return d}}
-function saveToDevice(k,v){try{localStorage.setItem(`sellora_${getUserId()}_${k}`,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
-let currentAd=null;let productImageUrl=null;let lastImageUrl=null;let currentAdDate=null;
-function getCreditsKey(){return `sellora_${getUserId()}_image_credits`}
-function getCredits(){try{const v=localStorage.getItem(getCreditsKey());if(v!==null)return parseInt(v)||0}catch(e){}return 1}
-function setCredits(n){try{localStorage.setItem(getCreditsKey(),String(n))}catch(e){}document.getElementById('creditsCount').textContent=n;saveToDevice('imageCredits',n)}
-function updateCreditsUI(){document.getElementById('creditsCount').textContent=getCredits()}
-async function refreshCreditsFromServer(){const token=localStorage.getItem('token')||localStorage.getItem('sellora_token')||'';if(!token)return;try{const r=await fetch(API_BASE+'/api/image-credits',{headers:{Authorization:'Bearer '+token}});const d=await r.json();const pending=d.pending ?? 0;if(pending>0){setCredits(getCredits()+pending);try{await fetch(API_BASE+'/api/credits/claim',{method:'POST',headers:{Authorization:'Bearer '+token}})}catch(e){}}}catch(e){}}
-function loadAd(){
-const params=new URLSearchParams(location.search);const adDate=params.get('adDate');const ads=getFromDevice('ads',[]);
-if(adDate&&Array.isArray(ads)){currentAd=ads.find(a=>String(a.date)===String(adDate))||ads[0];currentAdDate=adDate}
-else if(Array.isArray(ads)&&ads.length){currentAd=ads[0];currentAdDate=currentAd.date}
-if(currentAd){
-document.getElementById('adText').value=currentAd.adText||currentAd.text||'';
-document.getElementById('imagePrompt').value=currentAd.imagePrompt||`Professional advertising photo for ${currentAd.product||'product'}, bright light, high quality, 4K`;
-if(currentAd.payload&&currentAd.payload.generatedImage){lastImageUrl=currentAd.payload.generatedImage;showResultImage(lastImageUrl)}
-}else{document.getElementById('adText').value='';document.getElementById('imagePrompt').value='Professional advertising photo, bright light, high quality, 4K'}
-updateCreditsUI();refreshCreditsFromServer();
+const API_BASE = window.API_BASE || 'https://sellora-ai-api.mohosamazx3.workers.dev';
+const SITE_URL = window.SITE_URL || 'https://qadvix-ai.pages.dev';
+let lastImageUrl = '';
+let productImageBase64 = '';
+let currentAdDate = null;
+function getToken(){ return localStorage.getItem('token') || localStorage.getItem('sellora_token') || ''; }
+function getUserId(){
+  const token = getToken();
+  if(!token) return 'guest';
+  try{ const payload = JSON.parse(atob(token.split('.')[1])); return payload.email || payload.sub || 'guest'; }catch(e){ return 'guest'; }
 }
-function saveImageToDevice(imageUrl){
-if(!imageUrl)return;const ads=getFromDevice('ads',[]);
-if(currentAd&&currentAdDate){const idx=ads.findIndex(a=>String(a.date)===String(currentAdDate));if(idx>=0){ads[idx].payload={...(ads[idx].payload||{}),generatedImage:imageUrl};ads[idx].generatedImage=imageUrl;saveToDevice('ads',ads);currentAd=ads[idx];return}}
-if(currentAd){const newAd={...currentAd,payload:{...(currentAd.payload||{}),generatedImage:imageUrl},generatedImage:imageUrl,date:Date.now()};ads.unshift(newAd);saveToDevice('ads',ads.slice(0,50))}
+function getCreditsKey(){ return `sellora_${getUserId()}_image_credits`; }
+function getCredits(){
+  try{ const v = localStorage.getItem(getCreditsKey()); if(v !== null) return parseInt(v) || 0; }catch(e){}
+  const t = getToken();
+  return t ? 1 : 0;
 }
-function showResultImage(url){const wrap=document.getElementById('imageWrap');const img=document.getElementById('resultImg');img.src=url;wrap.style.display='block';document.getElementById('actions').style.display='block';wrap.scrollIntoView({behavior:'smooth'})}
-function openFullscreen(){if(!lastImageUrl) return;document.getElementById('fullscreenImg').src=lastImageUrl;document.getElementById('fullscreenViewer').classList.add('show');document.body.style.overflow='hidden'}
-function closeFullscreen(){document.getElementById('fullscreenViewer').classList.remove('show');document.body.style.overflow=''}
-document.getElementById('productImage').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{productImageUrl=rd.result;const p=document.getElementById('productPreview');p.src=rd.result;p.style.display='block'};rd.readAsDataURL(f)});
-async function generateImage(editDesc){
-const token=localStorage.getItem('token')||localStorage.getItem('sellora_token')||'';
-if(!token){alert('يرجى تسجيل الدخول أولاً');location.href=DASH_URL;return}
-await refreshCreditsFromServer();
-let credits=getCredits();
-if(credits<=0){alert('رصيد صورك انتهى - أكمل عرضاً للحصول على صور مجانية');location.href=HOME_URL;return}
-const btn=document.getElementById('genBtn');const st=document.getElementById('status');
-btn.disabled=true;btn.textContent='جارٍ الإنشاء...';st.style.display='block';
-try{
-let prompt=document.getElementById('imagePrompt').value;
-if(editDesc){prompt=prompt+' - Edit request: '+editDesc+' - Keep product same, only apply this edit.'}
-const res=await fetch(API_BASE+'/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({imagePrompt:prompt,product:currentAd?.product||'إعلان',productImageUrl:productImageUrl||lastImageUrl||null,mode:(productImageUrl||lastImageUrl)?'upload':'auto',payload:currentAd?.payload||{}})});
-const d=await res.json();
-if(d.error||!d.imageUrl)throw new Error(d.error||'فشل');
-if(typeof d.credits==='number')setCredits(d.credits);else setCredits(credits-1);
-lastImageUrl=d.imageUrl;showResultImage(lastImageUrl);saveImageToDevice(lastImageUrl);st.style.display='none';
-}catch(e){alert('فشل توليد الصورة: '+(e.message||''));st.style.display='none'}
-finally{btn.disabled=false;btn.textContent='✨ إنشاء الصورة الآن'}
+function setCredits(n){
+  try{ localStorage.setItem(getCreditsKey(), String(n)); }catch(e){}
+  updateCreditsUI();
 }
-function downloadImage(){if(!lastImageUrl){alert('أنشئ الصورة أولاً');return}const a=document.createElement('a');a.href=lastImageUrl;a.download='advex-ad.png';document.body.appendChild(a);a.click();a.remove()}
-async function shareImage(){if(!lastImageUrl){alert('أنشئ الصورة أولاً');return}const adText=document.getElementById('adText').value||'';const txt=adText+'\n\n— تم إنشاؤه عبر Advex AI';if(navigator.share){try{await navigator.share({title:'صورة إعلان من Advex AI',text:txt,url:lastImageUrl});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(txt)}catch(e){}window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
-function openEditModal(){if(!lastImageUrl){alert('أنشئ الصورة أولاً');return}document.getElementById('editText').value='';document.getElementById('editModal').classList.add('show')}
-function closeEditModal(){document.getElementById('editModal').classList.remove('show')}
-async function submitEdit(){const desc=document.getElementById('editText').value.trim();if(!desc){document.getElementById('editText').focus();return}closeEditModal();await generateImage(desc)}
-function rateImage(v,btn){const likeMain=document.getElementById('likeBtn');const dislikeMain=document.getElementById('dislikeBtn');if(likeMain) likeMain.classList.remove('active');if(dislikeMain) dislikeMain.classList.remove('dislikeActive');document.getElementById('likeBtnFs').classList.remove('active');document.getElementById('dislikeBtnFs').classList.remove('dislikeActive');if(v===1){btn.classList.add('active');try{fetch(API_BASE+'/api/feedback',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.getItem('token')||localStorage.getItem('sellora_token')||'')},body:JSON.stringify({type:'image_like',image:lastImageUrl,product:currentAd?.product||''})}).catch(()=>{})}catch(e){}}else{btn.classList.add('dislikeActive');document.getElementById('feedbackText').value='';document.getElementById('feedbackModal').classList.add('show')}}
-function closeFeedbackModal(){document.getElementById('feedbackModal').classList.remove('show')}
-function submitImageFeedback(){const note=document.getElementById('feedbackText').value.trim();if(!note){document.getElementById('feedbackText').focus();return}const body=`ملاحظة جديدة على الصورة من Advex AI\n\nالمنتج: ${currentAd?.product||''}\n\nلماذا لم تعجبك الصورة:\n${note}\n\nرابط الصورة:\n${lastImageUrl||''}\n\nنص الإعلان:\n${document.getElementById('adText').value}\n\nالتاريخ: ${new Date().toLocaleString()}`;try{fetch(API_BASE+'/api/feedback',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.getItem('token')||localStorage.getItem('sellora_token')||'')},body:JSON.stringify({note,ad:lastImageUrl,product:currentAd?.product||'',type:'image_dislike'})}).catch(()=>{})}catch(e){}window.open(`mailto:mohelnaji0@gmail.com?subject=${encodeURIComponent('ملاحظة 👎 - صورة لم تعجب العميل - Advex AI')}&body=${encodeURIComponent(body)}`,'_blank');closeFeedbackModal()}
-document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEditModal()});
-document.getElementById('feedbackModal').addEventListener('click',e=>{if(e.target.id==='feedbackModal')closeFeedbackModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape') closeFullscreen()});
-loadAd();
+function updateCreditsUI(){
+  const el = document.getElementById('creditsCount');
+  if(el) el.textContent = getCredits();
+}
+function goBack(){ window.location.href = SITE_URL + '/'; }
+function goHome(){ window.location.href = SITE_URL + '/'; }
+function previewProductImage(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    productImageBase64 = rd.result;
+    const prev = document.getElementById('productImagePreview');
+    prev.src = rd.result;
+    prev.style.display = 'block';
+  };
+  rd.readAsDataURL(f);
+}
+function clearProductImage(){
+  productImageBase64 = '';
+  const inp = document.getElementById('productImageInput');
+  if(inp) inp.value = '';
+  const prev = document.getElementById('productImagePreview');
+  prev.src = '';
+  prev.style.display = 'none';
+}
+function generatePromptOnly(){
+  const product = document.getElementById('product').value.trim();
+  const features = document.getElementById('productFeatures').value.trim();
+  if(!product){ alert('يرجى كتابة اسم المنتج أولاً'); return; }
+  const prompt = `Professional advertising photo for ${product}, ${features || 'high quality product'}, bright natural light, clean attractive background, professional studio, 4K, high quality. [TEXT_PLACEHOLDER: Price and offer will be added later by code]`;
+  document.getElementById('imagePrompt').value = prompt;
+  alert('تم توليد وصف الصورة ✅ - يمكنك تعديله ثم الضغط على توليد الصورة');
+}
+async function generateImage(){
+  const token = getToken();
+  if(!token){ alert('يرجى تسجيل الدخول أولاً'); window.location.href = SITE_URL + '/'; return; }
+  if(getCredits() <= 0){
+    document.getElementById('creditsBox').style.display = 'block';
+    return;
+  }
+  const product = document.getElementById('product').value.trim();
+  let imagePrompt = document.getElementById('imagePrompt').value.trim();
+  if(!product && !imagePrompt){ alert('يرجى كتابة اسم المنتج أو وصف الصورة'); return; }
+  if(!imagePrompt){
+    imagePrompt = `Professional advertising photo for ${product}, bright natural light, clean attractive background, professional studio, 4K. [TEXT_PLACEHOLDER]`;
+    document.getElementById('imagePrompt').value = imagePrompt;
+  }
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ التوليد...';
+  document.getElementById('loadingBox').style.display = 'block';
+  document.getElementById('noImageText').style.display = 'none';
+  try{
+    const payload = {
+      product,
+      category: document.getElementById('category').value.trim(),
+      productFeatures: document.getElementById('productFeatures').value.trim(),
+      price: document.getElementById('price').value.trim(),
+      offer: document.getElementById('offer').value.trim(),
+      imagePrompt,
+      productImageUrl: productImageBase64 || null,
+      mode: productImageBase64 ? 'upload' : 'auto',
+      payload: {
+        product,
+        category: document.getElementById('category').value.trim(),
+        productFeatures: document.getElementById('productFeatures').value.trim(),
+        price: document.getElementById('price').value.trim(),
+        offer: document.getElementById('offer').value.trim()
+      }
+    };
+    const res = await fetch(API_BASE + '/api/generate-image', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + token },
+      body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    if(d.error) throw new Error(d.error);
+    const imageUrl = d.imageUrl || d.image || d.url;
+    if(!imageUrl) throw new Error('لم تصل أي صورة');
+    lastImageUrl = imageUrl;
+    const img = document.getElementById('resultImage');
+    img.src = imageUrl;
+    img.style.display = 'block';
+    document.getElementById('downloadBtn').style.display = 'flex';
+    document.getElementById('shareBtn').style.display = 'flex';
+    setCredits(getCredits() - 1);
+    try{
+      const key = `sellora_${getUserId()}_ads`;
+      const adsRaw = localStorage.getItem(key);
+      let ads = [];
+      try{ ads = JSON.parse(adsRaw || '[]'); }catch(e){ ads = []; }
+      if(currentAdDate){
+        const found = ads.find(a => a.date === currentAdDate);
+        if(found){
+          if(!found.payload) found.payload = {};
+          found.payload.generatedImage = imageUrl;
+          found.generatedImage = imageUrl;
+        }
+      }
+      localStorage.setItem(key, JSON.stringify(ads));
+    }catch(e){}
+  }catch(e){
+    alert('فشل توليد الصورة: ' + (e.message || 'حاول مرة أخرى'));
+  }finally{
+    btn.disabled = false;
+    btn.textContent = 'توليد الصورة - 1 رصيد';
+    document.getElementById('loadingBox').style.display = 'none';
+  }
+}
+async function downloadImage(){
+  if(!lastImageUrl){ alert('يرجى إنشاء الصورة أولاً'); return; }
+  try{
+    const proxyUrl = API_BASE + '/api/image-proxy?url=' + encodeURIComponent(lastImageUrl);
+    const res = await fetch(proxyUrl);
+    if(!res.ok) throw new Error('proxy failed');
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = 'qadvix-ad.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=> URL.revokeObjectURL(blobUrl), 5000);
+  }catch(e){
+    window.open(lastImageUrl, '_blank');
+  }
+}
+async function shareImage(){
+  if(!lastImageUrl){ alert('يرجى إنشاء الصورة أولاً'); return; }
+  const text = 'إعلان من Qadvix AI\n' + SITE_URL + '/';
+  if(navigator.share){
+    try{
+      const proxyUrl = API_BASE + '/api/image-proxy?url=' + encodeURIComponent(lastImageUrl);
+      const res = await fetch(proxyUrl);
+      const blob = await res.blob();
+      const file = new File([blob], 'qadvix-ad.png', { type: blob.type || 'image/png' });
+      await navigator.share({ title:'إعلان من Qadvix AI', text, files:[file] });
+      return;
+    }catch(e){}
+  }
+  window.open(lastImageUrl, '_blank');
+}
+function openOfferModal(){
+  window.location.href = SITE_URL + '/?offer=1';
+}
+function closeCreditsBox(){
+  document.getElementById('creditsBox').style.display = 'none';
+}
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(location.search);
+  const adDate = params.get('adDate');
+  if(adDate) currentAdDate = parseInt(adDate);
+  try{
+    const key = `sellora_${getUserId()}_ads`;
+    const ads = JSON.parse(localStorage.getItem(key) || '[]');
+    const ad = ads.find(a => String(a.date) === String(adDate));
+    if(ad){
+      const p = ad.payload || ad;
+      if(p.product) document.getElementById('product').value = p.product;
+      if(p.category) document.getElementById('category').value = p.category;
+      if(p.productFeatures) document.getElementById('productFeatures').value = p.productFeatures;
+      if(p.price) document.getElementById('price').value = p.price;
+      if(p.offer) document.getElementById('offer').value = p.offer;
+      if(ad.imagePrompt) document.getElementById('imagePrompt').value = ad.imagePrompt;
+      if(p.imagePrompt) document.getElementById('imagePrompt').value = p.imagePrompt;
+    }
+  }catch(e){}
+  updateCreditsUI();
+});
 </script>
 </body>
-                                        </html>
+        </html>
