@@ -137,15 +137,17 @@ function onGoogleLogin(response){
     const payload = JSON.parse(atob(response.credential.split('.')[1]));
     const user = { email: payload.email, name: payload.name, pic: payload.picture, picture: payload.picture };
     const token = response.credential;
+    // ✅ التعديل: نحفظ التوكن أولاً - بعدين نفحص هل عندو بروفايل قبل
+    // عشان getUserId() يرجع ايميلو الصح - مش guest
+    setToken(token);
     const existingBeforeSave = getFromDevice('profile', null);
     const isNewUser = !existingBeforeSave || !existingBeforeSave.name;
-    setToken(token);
     saveLoginData(user, token);
     closeLoginModal();
     if(isNewUser){
       document.getElementById('accName').value = user.name || '';
       document.getElementById('accEmail').value = user.email || '';
-      const av = document.getElementById('accAvatarCreate');
+      const av = document.getElementById('accAvatarCreate') || document.getElementById('accAvatar');
       if(av) av.src = user.pic || '';
       showView('create-account');
     } else {
@@ -159,7 +161,7 @@ function previewPic(e){
   const f = e.target.files[0];
   if(!f) return;
   const rd = new FileReader();
-  rd.onload = () => { const el = document.getElementById('accAvatarCreate'); if(el) el.src = rd.result; };
+  rd.onload = () => { const el = document.getElementById('accAvatarCreate') || document.getElementById('accAvatar'); if(el) el.src = rd.result; };
   rd.readAsDataURL(f);
 }
 function previewEditPic(e){
@@ -172,7 +174,7 @@ function previewEditPic(e){
 function finishCreateAccount(){
   const name = document.getElementById('accName').value.trim();
   const email = document.getElementById('accEmail').value.trim();
-  const picEl = document.getElementById('accAvatarCreate');
+  const picEl = document.getElementById('accAvatarCreate') || document.getElementById('accAvatar');
   const pic = picEl ? picEl.src : '';
   if(!name){ alert('يرجى إدخال اسمك'); return; }
   const t = getToken();
@@ -744,6 +746,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if(params.has('create') && t){ setTimeout(()=> goCreateAd(), 400); }
   if(params.has('myads') && t){ setTimeout(()=> goMyAds(), 400); }
   if(params.has('offer') && t){ setTimeout(()=> openOfferModal(), 400); }
+  // ✅ دخول تلقائي - لو عندو حساب قبل - يدخل الرئيسية طوالي حتى بعد أسبوع
+  // ملاحظة: ما بنفحص انتهاء توكن قوقل هنا - لأنو بينتهي بعد ساعة
+  // بنعتمد على الجلسة المحفوظة في الجهاز - لو قاعدة - يدخل طوالي
+  const _hasAction = params.has('create') || params.has('myads') || params.has('offer') || params.has('login') || params.has('account');
+  if(t && !_hasAction){
+    const _savedLogin = getFromDevice('login', null);
+    const _savedProfile = getFromDevice('profile', null);
+    if(_savedLogin || _savedProfile){
+      showView('home');
+      updateHomeUI();
+    }
+  }
 });
 window.addEventListener('load', () => {
   updateCreditsUI();
