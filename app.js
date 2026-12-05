@@ -1,4 +1,4 @@
-// Qadvix AI - app.js - كامل - فصحى - احترافي
+// Qadvix AI - app.js - كامل - فصحى - احترافي - نسخة مصححة
 const API_BASE = window.API_BASE || 'https://sellora-ai-api.mohosamazx3.workers.dev';
 const SITE_URL = window.SITE_URL || 'https://qadvix-ai.pages.dev';
 
@@ -123,7 +123,7 @@ function updateDrawerUI(){
   }
 }
 
-// ================= تسجيل الدخول =================
+// ================= تسجيل الدخول - مصحح =================
 function openLoginModal(){
   const m = document.getElementById('loginModal');
   if(m) m.classList.add('show');
@@ -132,17 +132,24 @@ function closeLoginModal(){
   const m = document.getElementById('loginModal');
   if(m) m.classList.remove('show');
 }
-function onGoogleLogin(response){
+
+// ✅ الإصلاح 1: نرسل توكن Google للسيرفر ونستبدله بتوكن السيرفر
+async function onGoogleLogin(response){
   try{
-    const payload = JSON.parse(atob(response.credential.split('.')[1]));
-    const user = { email: payload.email, name: payload.name, pic: payload.picture, picture: payload.picture };
-    const token = response.credential;
-    // ✅ التعديل: نحفظ التوكن أولاً - بعدين نفحص هل عندو بروفايل قبل
-    // عشان getUserId() يرجع ايميلو الصح - مش guest
-    setToken(token);
+    const res = await fetch(API_BASE + '/api/auth/google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: response.credential })
+    });
+    const data = await res.json();
+    if(!data.token) throw new Error('فشل التحقق من حساب Google');
+
+    const user = { email: data.user.email, name: data.user.name, pic: data.user.pic || data.user.picture || '', picture: data.user.pic || data.user.picture || '' };
+    setToken(data.token);
+
     const existingBeforeSave = getFromDevice('profile', null);
     const isNewUser = !existingBeforeSave || !existingBeforeSave.name;
-    saveLoginData(user, token);
+    saveLoginData(user, data.token);
     closeLoginModal();
     if(isNewUser){
       document.getElementById('accName').value = user.name || '';
@@ -394,7 +401,7 @@ function fillFormFromAd(ad){
   set('serviceLink', p.serviceLink);
 }
 
-// ================= إنشاء الإعلان =================
+// ================= إنشاء الإعلان - مصحح =================
 let isGenerating = false;
 async function submitCreate(e){
   if(e) e.preventDefault();
@@ -436,7 +443,8 @@ async function submitCreate(e){
     });
     const d = await res.json();
     if(d.error) throw new Error(d.error);
-    const adText = d.ad || d.text || d.result || '';
+    // ✅ الإصلاح 2: السيرفر يرجع adText وليس ad
+    const adText = d.adText || d.ad || d.text || d.result || '';
     const imagePrompt = d.imagePrompt || d.prompt || '';
     if(!adText) throw new Error('لم يتم توليد إعلان - حاول مرة أخرى');
     if(adResultText) adResultText.textContent = adText;
@@ -480,7 +488,9 @@ async function submitRecreate(){
       body: JSON.stringify({ ...data, recreate: true, userId: getUserId() })
     });
     const d = await res.json();
-    const adText = d.ad || d.text || d.result || '';
+    if(d.error) throw new Error(d.error);
+    // ✅ الإصلاح 2 هنا أيضاً
+    const adText = d.adText || d.ad || d.text || d.result || '';
     if(!adText) throw new Error('لم يتم التوليد');
     const adResultText = document.getElementById('adResultText');
     if(adResultText) adResultText.textContent = adText;
@@ -746,9 +756,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if(params.has('create') && t){ setTimeout(()=> goCreateAd(), 400); }
   if(params.has('myads') && t){ setTimeout(()=> goMyAds(), 400); }
   if(params.has('offer') && t){ setTimeout(()=> openOfferModal(), 400); }
-  // ✅ دخول تلقائي - لو عندو حساب قبل - يدخل الرئيسية طوالي حتى بعد أسبوع
-  // ملاحظة: ما بنفحص انتهاء توكن قوقل هنا - لأنو بينتهي بعد ساعة
-  // بنعتمد على الجلسة المحفوظة في الجهاز - لو قاعدة - يدخل طوالي
   const _hasAction = params.has('create') || params.has('myads') || params.has('offer') || params.has('login') || params.has('account');
   if(t && !_hasAction){
     const _savedLogin = getFromDevice('login', null);
